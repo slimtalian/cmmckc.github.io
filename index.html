@@ -214,6 +214,19 @@ main{padding-top:34px}
 @media(min-width:760px){header{padding-inline:max(28px,calc((100% - 660px)/2))}main{max-width:740px;max-height:990px;padding-bottom:30px}#face,#menuOverlay{padding-inline:28px}#scenarioTitle{padding:26px 30px;font-size:25px}#answer{max-height:220px}button:hover{filter:brightness(.96)}}
 @media(max-height:500px){header{display:flex;padding-block:0}#levelSwitch{min-height:38px}}
 #levelSwitch:focus-visible,#night:focus-visible,summary:focus-visible{outline:2px solid var(--green)}
+@media (min-width: 900px) {
+  body { display: block; height: auto; min-height: 100vh; overflow: auto; }
+  header { padding: 8px max(36px, calc((100% - 1120px) / 2)); }
+  main { max-width: 1200px; max-height: none; padding: 48px 32px 64px 8px; grid-template-columns: 48px minmax(0, 1fr); }
+  #face, #menuOverlay { padding: 24px 32px 32px; overflow: visible; }
+  #face .cardtop, #menuSheet .sheet-top { position: static; margin: 0 0 24px; }
+  #scenarioView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  #scenarioTitle { margin: 0; padding: 28px; font-size: clamp(25px, 2.3vw, 34px); align-items: start; }
+  #questionFields { min-width: 0; }
+  #answer { flex: none; height: 9rem; max-height: none; resize: vertical; }
+  #feedback { width: min(100%, 76ch); margin: 0 auto; }
+  #menuSheet .mode-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style></head><body>
 <header><div class="brand"><span>●</span> FIELD NOTES</div><button type="button" id="levelSwitch" class="level-switch" aria-label="Switch study level"><span id="levelText">CMMC · Level 1</span></button></header>
 <main><div class="intro" id="rail"><div class="counter"><strong id="topCount" aria-hidden="true">0<span>17</span></strong><div class="progress-track" role="progressbar" aria-orientation="vertical" id="progressTrack" aria-label="Practices reviewed" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="marks"></div><div id="progressFill"><i id="bead"></i></div></div></div></div>
