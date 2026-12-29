@@ -217,13 +217,13 @@ main{padding-top:34px}
 @media (min-width: 900px) {
   body { display: block; height: auto; min-height: 100vh; overflow: auto; }
   header { padding: 8px max(36px, calc((100% - 1120px) / 2)); }
-  main { max-width: 1200px; max-height: none; padding: 48px 32px 64px 8px; grid-template-columns: 48px minmax(0, 1fr); }
-  #face, #menuOverlay { padding: 24px 32px 32px; overflow: visible; }
-  #face .cardtop, #menuSheet .sheet-top { position: static; margin: 0 0 24px; }
-  #scenarioView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-  #scenarioTitle { margin: 0; padding: 28px; font-size: clamp(25px, 2.3vw, 34px); align-items: start; }
+  main { max-width: 1200px; max-height: none; padding: 36px 32px 20px 8px; grid-template-columns: 48px minmax(0, 1fr); }
+  #face, #menuOverlay { padding: 12px 24px 20px; overflow: visible; }
+  #face .cardtop, #menuSheet .sheet-top { position: static; margin: 0 0 14px; }
+  #scenarioView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+  #scenarioTitle { margin: 0; padding: 22px; font-size: clamp(25px, 2.3vw, 34px); align-items: center; }
   #questionFields { min-width: 0; }
-  #answer { flex: none; height: 9rem; max-height: none; resize: vertical; }
+  #answer { flex: none; height: 6rem; max-height: none; resize: vertical; }
   #feedback { width: min(100%, 76ch); margin: 0 auto; }
   #menuSheet .mode-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -272,8 +272,8 @@ function applyNight(enabled){
  document.documentElement.setAttribute('data-night',enabled?'yes':'no');
  document.title='CMMC Field Notes · Level 1 & 2 practice';
 }
-let nightMode=false;
-try{nightMode=localStorage.getItem('cmmc-fieldnotes-web-theme')==='night'}catch(e){}
+let nightMode=true;
+try{nightMode=localStorage.getItem('cmmc-fieldnotes-web-theme')!=='day'}catch(e){}
 applyNight(nightMode);
 $('night').onchange=()=>{applyNight($('night').checked);try{localStorage.setItem('cmmc-fieldnotes-web-theme',$('night').checked?'night':'day')}catch(e){}};
 const KEY='cmmc-fieldnotes-web-v2';
